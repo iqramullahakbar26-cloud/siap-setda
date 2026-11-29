@@ -1052,8 +1052,8 @@
 
     const BAGIAN_SETDA = [
       'Bagian Organisasi',
-      'Bagian Umum dan Protokol',
-      'Bagian Perencanaan dan Keuangan',
+      'Bagian Umum',
+      'Bagian Protokol dan Komunikasi Pimpinan',
       'Bagian Kesejahteraan Rakyat',
       'Bagian Pemerintahan',
       'Bagian Hukum',
@@ -1096,88 +1096,8 @@
         { id: 'USR-03', username: 'kasubag', password: 'soppeng2026', altPass: 'edudigital', nama: 'Kasubag TU Pimpinan, Setda, Staf Ahli & Kepegawaian', role: ROLE_KASUBAG, status: 'Aktif' },
         { id: 'USR-04', username: 'kabag', password: 'soppeng2026', altPass: 'edudigital', nama: 'Kabag Umum dan Protokol', role: ROLE_KABAG, status: 'Aktif' }
       ],
-      pegawai: [
-        {
-          id: 'PEG-01',
-          nip: '198204152009021004',
-          nama: 'Andi Muhammad Rizal, S.STP., M.Si',
-          jenisKelamin: 'Laki-laki',
-          pendidikan: 'S-2',
-          pangkat: 'Pembina (IV/a)',
-          jabatan: 'Kepala Bagian Umum',
-          bagian: 'Bagian Umum',
-          status: 'PNS',
-          noHp: '081241009911',
-          fotoUrl: ''
-        },
-        {
-          id: 'PEG-02',
-          nip: '199008222015032006',
-          nama: 'Hj. Nurul Hidayah, S.Sos., M.AP',
-          jenisKelamin: 'Perempuan',
-          pendidikan: 'S-2',
-          pangkat: 'Penata Tk. I (III/d)',
-          jabatan: 'Analis Kebijakan Ahli Muda',
-          bagian: 'Bagian Organisasi',
-          status: 'PNS',
-          noHp: '085255123490',
-          fotoUrl: ''
-        },
-        {
-          id: 'PEG-03',
-          nip: '199403102023211008',
-          nama: 'Muhammad Takdir, S.Kom',
-          jenisKelamin: 'Laki-laki',
-          pendidikan: 'S-1 / D-4',
-          pangkat: 'Golongan IX',
-          jabatan: 'Pranata Komputer Ahli Pertama',
-          bagian: 'Bagian Protokol dan Komunikasi Pimpinan',
-          status: 'PPPK Penuh Waktu',
-          noHp: '082190887766',
-          fotoUrl: ''
-        },
-        {
-          id: 'PEG-04',
-          nip: '199811052025212014',
-          nama: 'Sri Wahyuni, A.Md',
-          jenisKelamin: 'Perempuan',
-          pendidikan: 'D-3',
-          pangkat: 'Golongan VII',
-          jabatan: 'Pengadministrasi Perkantoran',
-          bagian: 'Bagian Kesejahteraan Rakyat',
-          status: 'PPPK Paruh Waktu',
-          noHp: '085342119988',
-          fotoUrl: ''
-        }
-      ],
-      arsip: [
-        {
-          id: 'ARS-01',
-          idPegawai: 'PEG-01',
-          nip: '198204152009021004',
-          namaPegawai: 'Andi Muhammad Rizal, S.STP., M.Si',
-          bagian: 'Bagian Umum',
-          kategori: 'SK Jabatan',
-          namaFile: '[SK Jabatan]_Andi_M_Rizal.pdf',
-          linkDrive: 'https://drive.google.com',
-          statusVerifikasi: 'Terverifikasi',
-          tanggalUpload: '12/01/2026',
-          keterangan: 'SK Pelantikan Kabag Umum'
-        },
-        {
-          id: 'ARS-02',
-          idPegawai: 'PEG-02',
-          nip: '199008222015032006',
-          namaPegawai: 'Hj. Nurul Hidayah, S.Sos., M.AP',
-          bagian: 'Bagian Organisasi',
-          kategori: 'SK Pangkat Terakhir',
-          namaFile: '[SK Pangkat Terakhir]_Nurul_Hidayah.pdf',
-          linkDrive: 'https://drive.google.com',
-          statusVerifikasi: 'Menunggu Verifikasi',
-          tanggalUpload: '18/01/2026',
-          keterangan: 'Kenaikan Pangkat III/d'
-        }
-      ]
+      pegawai: [],
+      arsip: []
     };
 
     window.refreshServerData = function (showSuccessFeedback) {
@@ -1250,7 +1170,7 @@
 
     function getLocalStore() {
       try {
-        const raw = localStorage.getItem('SIAP_SETDA_BENTO_DB_V1');
+        const raw = localStorage.getItem('SIAP_SETDA_BENTO_DB_V2');
         if (raw) return JSON.parse(raw);
       } catch (e) {}
       const copy = JSON.parse(JSON.stringify(DEFAULT_EMBED_DATA));
@@ -1260,7 +1180,7 @@
 
     function saveLocalStore(data) {
       try {
-        localStorage.setItem('SIAP_SETDA_BENTO_DB_V1', JSON.stringify(data));
+        localStorage.setItem('SIAP_SETDA_BENTO_DB_V2', JSON.stringify(data));
       } catch (e) {}
     }
 
